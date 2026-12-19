@@ -7,6 +7,7 @@ on:
       - "cli/**"
       - "packaging/**"
       - "scripts/**"
+      - "Dockerfile.rpmbuild"
       - "README.md"
       - ".github/workflows/build-rpm.yml"
   workflow_dispatch:
@@ -17,27 +18,28 @@ permissions:
 jobs:
   build-rpm:
     runs-on: ubuntu-latest
-    container:
-      image: rockylinux:9
 
     steps:
-      - name: Install build tools
-        run: dnf install -y git rpm-build tar gzip sed python3
-
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Run CLI unit tests
         run: python3 -m unittest discover -s tests -v
 
-      - name: Build rpm/grept.rpm
-        run: WORK_DIR="$PWD" bash scripts/build-rpm.sh
+      - name: Build rpm/grept.rpm with Dockerfile.rpmbuild
+        run: |
+          docker build -f Dockerfile.rpmbuild -t grept-rpmbuild .
+          docker run --rm -v "${PWD}:/work" grept-rpmbuild
 
       - name: Verify yum install inside Rocky Linux 9
         run: |
-          yum install -y ./rpm/grept.rpm
-          command -v grept
-          grept --version
+          docker run --rm -v "${PWD}:/work:ro" rockylinux:9 bash -lc '
+            set -euo pipefail
+            yum install -y /work/rpm/grept.rpm
+            command -v grept
+            grept --version
+            echo "yum install OK"
+          '
 
       - name: Commit built rpm/grept.rpm if changed
         run: |
