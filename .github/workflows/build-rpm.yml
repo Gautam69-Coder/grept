@@ -36,7 +36,7 @@ jobs:
       - name: Verify yum install inside Rocky Linux 9
         run: |
           yum install -y ./rpm/grept.rpm
-          which grept
+          command -v grept
           grept --version
 
       - name: Commit built rpm/grept.rpm if changed
