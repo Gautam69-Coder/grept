@@ -1,51 +1,94 @@
-# Online AI Terminal API (Groq + Express)
+# `grept` — Linux Terminal AI Chatbot (Groq + Express)
 
-Backend-only API. No frontend is included.
+Web chat UI, REST API (`/api/chat`), and a `yum`-installable Linux terminal AI CLI (`grept`) hosted on Render.
 
-## 1. Install
+---
 
+## Linux Terminal Installation (`yum` / `dnf`)
+
+Install `grept` directly on RPM-based Linux systems (RHEL, CentOS, Rocky, AlmaLinux, Fedora, Amazon Linux) using a single command:
+
+```bash
+sudo yum install -y https://ok-yt82.onrender.com/grept.rpm
+```
+
+*(On newer systems using `dnf`, `yum` works identically or you can run `sudo dnf install -y https://ok-yt82.onrender.com/grept.rpm`.)*
+
+---
+
+## How to Use `grept` in a Linux Terminal
+
+### 1. Interactive Chat Mode
+Run `grept` with no arguments to open an interactive session (`--ls>` is your prompt, `--s>` is the AI reply):
+
+```bash
+grept
+```
+
+```text
+grept v1.0.0 — connected to https://ok-yt82.onrender.com
+Type /help for commands, /clear to reset chat, or /exit to quit.
+
+--ls> What is the difference between yum and dnf?
+--s>  yum and dnf are both RPM-based package managers...
+
+--ls> /clear
+[history cleared]
+
+--ls> /exit
+```
+
+Built-in interactive commands:
+- `/help` — show commands
+- `/clear` — clear conversation history
+- `/history` — show number of messages stored in session history
+- `/exit` (or `/quit` / `Ctrl+D`) — exit `grept`
+
+### 2. One-Shot Question
+```bash
+grept "write a bash script to check disk usage"
+```
+
+### 3. Pipe Command Output or Logs
+```bash
+cat /var/log/messages | tail -n 30 | grept "summarize errors in these logs"
+df -h | grept "is any partition running low on space?"
+```
+
+### 4. Flags & Environment Variables
+- `grept --url <url>` or `GREPT_API_URL` — override backend URL (default: `https://ok-yt82.onrender.com`)
+- `grept --timeout <seconds>` or `GREPT_TIMEOUT` — HTTP timeout in seconds (default: `90`)
+- `grept --version` — print version
+- `sudo yum remove -y grept` — uninstall via `yum`
+
+---
+
+## Server Development & Deployment
+
+### 1. Install
 ```bash
 npm install
 ```
 
-## 2. Configure secrets
-
+### 2. Configure secrets
 Copy `.env.example` to `.env`, then set:
 - `GROQ_API_KEY`: your key from https://console.groq.com/keys
-- `AI_ACCESS_TOKEN`: a long private token you choose
-- `GROQ_MODEL`: a model ID available to your Groq account
+- `GROQ_MODEL`: a model ID available to your Groq account (defaults to `llama-3.3-70b-versatile`)
 
-Never commit `.env` or share either secret.
+Never commit `.env` or share secrets.
 
-## 3. Run locally
-
+### 3. Run locally
 ```bash
 npm start
 ```
 
-Health check (no token required):
-
+### 4. Rebuild `rpm/grept.rpm` (via Docker)
 ```bash
-curl http://localhost:3000/
+docker build -f Dockerfile.rpmbuild -t grept-rpmbuild .
+docker run --rm -v "${PWD}:/work" grept-rpmbuild
 ```
 
-Chat request:
-
+### 5. Run CLI Unit Tests
 ```bash
-curl -X POST http://localhost:3000/api/chat \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_AI_ACCESS_TOKEN" \
-  -d '{"message":"Explain JavaScript promises"}'
+python -m unittest discover -s tests -v
 ```
-
-## 4. Deploy to Render
-
-Create a Web Service from this repository.
-
-- Build command: `npm install`
-- Start command: `npm start`
-
-Add `GROQ_API_KEY`, `GROQ_MODEL`, and `AI_ACCESS_TOKEN` in Render's Environment settings.
-Do not add your `.env` file to GitHub.
-
-After deployment, replace the URL in your terminal request with your Render URL.

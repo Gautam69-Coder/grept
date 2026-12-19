@@ -1,0 +1,52 @@
+name: Build and Verify grept RPM
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cli/**"
+      - "packaging/**"
+      - "scripts/**"
+      - "README.md"
+      - ".github/workflows/build-rpm.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-rpm:
+    runs-on: ubuntu-latest
+    container:
+      image: rockylinux:9
+
+    steps:
+      - name: Install build tools
+        run: dnf install -y git rpm-build tar gzip sed python3
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run CLI unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Build rpm/grept.rpm
+        run: WORK_DIR="$PWD" bash scripts/build-rpm.sh
+
+      - name: Verify yum install inside Rocky Linux 9
+        run: |
+          yum install -y ./rpm/grept.rpm
+          which grept
+          grept --version
+
+      - name: Commit built rpm/grept.rpm if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rpm/grept.rpm
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: build grept.rpm [skip ci]"
+            git push
+          else
+            echo "rpm/grept.rpm is already up to date."
+          fi

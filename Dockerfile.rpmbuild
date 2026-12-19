@@ -1,0 +1,7 @@
+FROM rockylinux:9
+
+RUN dnf install -y rpm-build tar gzip sed && dnf clean all
+
+WORKDIR /work
+
+CMD ["sh", "-c", "sed 's/\\r$//' /work/scripts/build-rpm.sh | bash"]
