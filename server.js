@@ -35,7 +35,7 @@ app.use("/api", (req, res, next) => {
 });
 
 app.get("/", (_req, res) => {
-  res.json({ message: "Online AI Terminal API is running." });
+  res.json({ Jaadu On : "Online AI Terminal API is running." });
 });
 
 app.post("/api/chat", async (req, res) => {
@@ -94,5 +94,5 @@ app.post("/api/chat", async (req, res) => {
 
 const port = Number(process.env.PORT) || 3000;
 app.listen(port, "0.0.0.0", () => {
-  console.log(`AI server listening on port ${port}`);
+  console.log(`Jaadu ${port}`);
 });
