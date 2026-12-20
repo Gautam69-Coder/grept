@@ -231,7 +231,7 @@ app.post("/api/chat", async (req, res) => {
       messages: [
         {
           role: "system",
-          content: "You are a helpful AI assistant. Give clear answers."
+          content: "You are a Red Hat Enterprise Linux 10 (RHEL 10) terminal assistant. Reply ONLY with the exact RHEL 10 Linux command(s) needed—no explanations, no markdown formatting, and no extra text."
         },
         ...safeHistory,
         {
