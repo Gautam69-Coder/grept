@@ -51,7 +51,7 @@ class GreptCliTests(unittest.TestCase):
             return FakeResponse({"success": True, "reply": "Hi there!", "model": "llama-3.3-70b-versatile"})
 
         reply, model = grept.send_chat(
-            "https://ok-yt82.onrender.com/",
+            "https://grept.onrender.com/",
             "Hello AI",
             history=[{"role": "user", "content": "prev"}],
             timeout=45,
@@ -60,7 +60,7 @@ class GreptCliTests(unittest.TestCase):
 
         self.assertEqual(reply, "Hi there!")
         self.assertEqual(model, "llama-3.3-70b-versatile")
-        self.assertEqual(captured["url"], "https://ok-yt82.onrender.com/api/chat")
+        self.assertEqual(captured["url"], "https://grept.onrender.com/api/chat")
         self.assertEqual(captured["method"], "POST")
         self.assertEqual(captured["timeout"], 45)
         self.assertEqual(captured["body"]["message"], "Hello AI")
@@ -77,7 +77,7 @@ class GreptCliTests(unittest.TestCase):
             )
 
         with self.assertRaises(grept.GreptError) as ctx:
-            grept.send_chat("https://ok-yt82.onrender.com", "hi", opener=failing_opener)
+            grept.send_chat("https://grept.onrender.com", "hi", opener=failing_opener)
         self.assertIn("Too many requests", str(ctx.exception))
 
     def test_one_shot_with_piped_stdin(self):
@@ -121,7 +121,7 @@ class GreptCliTests(unittest.TestCase):
         out = io.StringIO()
         err = io.StringIO()
         code = grept.run_repl(
-            "https://ok-yt82.onrender.com",
+            "https://grept.onrender.com",
             input_fn=fake_input,
             out=out,
             err=err,
@@ -160,7 +160,7 @@ class GreptCliTests(unittest.TestCase):
                 __builtins__.input = orig_input
 
         self.assertEqual(code, 0)
-        self.assertIn("grept v1.0.0", stdout.getvalue())
+        self.assertIn("grept v1.0.1", stdout.getvalue())
 
 
 if __name__ == "__main__":

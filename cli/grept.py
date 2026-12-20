@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""grept — Linux terminal AI chatbot CLI for https://ok-yt82.onrender.com."""
+"""grept — Linux terminal AI chatbot CLI for https://grept.onrender.com."""
 
 import argparse
 import itertools
@@ -17,8 +17,8 @@ try:
 except ImportError:
     readline = None
 
-VERSION = "1.0.0"
-DEFAULT_API_URL = "https://ok-yt82.onrender.com"
+VERSION = "1.0.1"
+DEFAULT_API_URL = "https://grept.onrender.com"
 DEFAULT_TIMEOUT = 90
 MAX_MESSAGE_CHARS = 10000
 MAX_HISTORY_ITEMS = 20

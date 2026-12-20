@@ -9,10 +9,10 @@ Web chat UI, REST API (`/api/chat`), and a `yum`-installable Linux terminal AI C
 Install `grept` directly on RPM-based Linux systems (RHEL, CentOS, Rocky, AlmaLinux, Fedora, Amazon Linux) using a single command:
 
 ```bash
-sudo yum install -y https://ok-yt82.onrender.com/grept.rpm
+sudo yum install -y https://grept.onrender.com/grept.rpm
 ```
 
-*(On newer systems using `dnf`, `yum` works identically or you can run `sudo dnf install -y https://ok-yt82.onrender.com/grept.rpm`.)*
+*(On newer systems using `dnf`, `yum` works identically or you can run `sudo dnf install -y https://grept.onrender.com/grept.rpm`.)*
 
 ---
 
@@ -26,7 +26,7 @@ grept
 ```
 
 ```text
-grept v1.0.0 — connected to https://ok-yt82.onrender.com
+grept v1.0.1 — connected to https://grept.onrender.com
 Type /help for commands, /clear to reset chat, or /exit to quit.
 
 --ls> What is the difference between yum and dnf?
@@ -56,7 +56,7 @@ df -h | grept "is any partition running low on space?"
 ```
 
 ### 4. Flags & Environment Variables
-- `grept --url <url>` or `GREPT_API_URL` — override backend URL (default: `https://ok-yt82.onrender.com`)
+- `grept --url <url>` or `GREPT_API_URL` — override backend URL (default: `https://grept.onrender.com`)
 - `grept --timeout <seconds>` or `GREPT_TIMEOUT` — HTTP timeout in seconds (default: `90`)
 - `grept --version` — print version
 - `sudo yum remove -y grept` — uninstall via `yum`
