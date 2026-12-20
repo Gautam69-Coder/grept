@@ -259,7 +259,7 @@ app.post("/api/chat", async (req, res) => {
   }
 });
 
-// Serve yum-installable Linux CLI RPM package
+// Serve yum-installable Linux CLI RPM packages and YUM repository
 app.get("/grept.rpm", (req, res) => {
   const rpmPath = path.join(__dirname, "rpm", "grept.rpm");
   res.download(rpmPath, "grept.rpm", (err) => {
@@ -268,6 +268,30 @@ app.get("/grept.rpm", (req, res) => {
     }
   });
 });
+
+app.get("/repo.rpm", (req, res) => {
+  const repoRpmPath = path.join(__dirname, "rpm", "repo.rpm");
+  res.download(repoRpmPath, "repo.rpm", (err) => {
+    if (err && !res.headersSent) {
+      res.status(404).json({ error: "Repo RPM package not found." });
+    }
+  });
+});
+
+app.get("/grept.repo", (req, res) => {
+  res.type("text/plain").sendFile(path.join(__dirname, "packaging", "yum", "grept.repo"));
+});
+
+app.get("/r", (req, res) => {
+  res.type("text/plain").send(
+    "#!/bin/sh\n" +
+    "set -eu\n" +
+    "curl -fsSL https://grept.onrender.com/grept.repo -o /etc/yum.repos.d/grept.repo\n" +
+    "echo 'grept repo added. Now run: sudo yum install -y grept'\n"
+  );
+});
+
+app.use("/yum", express.static(path.join(__dirname, "yum")));
 
 const PORT = process.env.PORT || 3000;
 

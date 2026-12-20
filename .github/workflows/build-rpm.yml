@@ -26,29 +26,32 @@ jobs:
       - name: Run CLI unit tests
         run: python3 -m unittest discover -s tests -v
 
-      - name: Build rpm/grept.rpm with Dockerfile.rpmbuild
+      - name: Build RPMs and YUM repository with Dockerfile.rpmbuild
         run: |
           docker build -f Dockerfile.rpmbuild -t grept-rpmbuild .
           docker run --rm -v "${PWD}:/work" grept-rpmbuild
 
-      - name: Verify yum install inside Rocky Linux 9
+      - name: Verify repo.rpm and yum install -y grept inside Rocky Linux 9
         run: |
           docker run --rm -v "${PWD}:/work:ro" rockylinux:9 bash -lc '
             set -euo pipefail
-            yum install -y /work/rpm/grept.rpm
+            yum install -y /work/rpm/repo.rpm
+            test -f /etc/yum.repos.d/grept.repo
+            printf '[grept-local]\nname=grept Local Verification Repo\nbaseurl=file:///work/yum\nenabled=1\ngpgcheck=0\n' >/etc/yum.repos.d/grept-local.repo
+            yum --disablerepo="*" --enablerepo="grept-local" install -y grept
             command -v grept
             grept --version
-            echo "yum install OK"
+            echo "yum install -y grept OK"
           '
 
-      - name: Commit built rpm/grept.rpm if changed
+      - name: Commit built RPMs and YUM repo if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rpm/grept.rpm
+          git add rpm/grept.rpm rpm/repo.rpm yum/
           if ! git diff --cached --quiet; then
-            git commit -m "chore: build grept.rpm [skip ci]"
+            git commit -m "chore: build grept RPM and YUM repo [skip ci]"
             git push
           else
-            echo "rpm/grept.rpm is already up to date."
+            echo "RPMs and YUM repo are already up to date."
           fi

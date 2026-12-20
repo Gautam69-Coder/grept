@@ -1,6 +1,6 @@
 FROM rockylinux:9
 
-RUN dnf install -y rpm-build tar gzip sed && dnf clean all
+RUN dnf install -y rpm-build createrepo_c tar gzip sed && dnf clean all
 
 WORKDIR /work
 

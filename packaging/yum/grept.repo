@@ -1,0 +1,5 @@
+[grept]
+name=grept Linux Terminal AI CLI
+baseurl=https://grept.onrender.com/yum
+enabled=1
+gpgcheck=0

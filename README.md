@@ -6,13 +6,18 @@ Web chat UI, REST API (`/api/chat`), and a `yum`-installable Linux terminal AI C
 
 ## Linux Terminal Installation (`yum` / `dnf`)
 
-Install `grept` directly on RPM-based Linux systems (RHEL, CentOS, Rocky, AlmaLinux, Fedora, Amazon Linux) using a single command:
+### Option A — Register Repo Once, Then `sudo yum install -y grept` (Supports `yum update grept`)
+```bash
+curl -sL grept.onrender.com/r | sudo sh
+sudo yum install -y grept
+```
 
+*(Or via `repo.rpm`: `sudo yum install -y https://grept.onrender.com/repo.rpm && sudo yum install -y grept`)*
+
+### Option B — Single-Command Direct RPM Install
 ```bash
 sudo yum install -y https://grept.onrender.com/grept.rpm
 ```
-
-*(On newer systems using `dnf`, `yum` works identically or you can run `sudo dnf install -y https://grept.onrender.com/grept.rpm`.)*
 
 ---
 
